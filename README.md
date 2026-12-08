@@ -1,47 +1,114 @@
-<h1 align="center">Leonardo Farias das Neves 👋</h1>
-<p align="center"><strong>Analista Programador SQL Server Pleno | Desenvolvimento backend em C# e .NET</strong></p>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/leonardo-farias-neves/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square" alt="LinkedIn de Leonardo" /></a>
-  <a href="mailto:leonardo.fariasnt@gmail.com"><img src="https://img.shields.io/badge/E--mail-B04736?style=flat-square&amp;logo=gmail&amp;logoColor=white" alt="Enviar e-mail" /></a>
-</p>
+# Leonardo Farias das Neves
 
-<p align="center">
-  <img src="https://img.shields.io/badge/SQL_Server-B32629?style=flat-square" alt="SQL Server" />
-  <img src="https://img.shields.io/badge/T--SQL-80333A?style=flat-square" alt="T-SQL" />
-  <img src="https://img.shields.io/badge/C%23-56358C?style=flat-square" alt="C#" />
-  <img src="https://img.shields.io/badge/.NET-512BD4?style=flat-square" alt=".NET" />
-  <img src="https://img.shields.io/badge/Azure-0078D4?style=flat-square" alt="Azure" />
-  <img src="https://img.shields.io/badge/Docker-166DA5?style=flat-square" alt="Docker" />
-</p>
+**SQL Developer | .NET Backend Development | Database Performance**
+
+[LinkedIn](https://www.linkedin.com/in/leonardo-farias-neves/) · [E-mail](mailto:leonardo.fariasnt@gmail.com)
 
 ## Sobre mim
 
-Na Procfit, trabalho com SQL Server em sistemas ERP de alta volumetria. Investigo gargalos em produção, ajusto consultas e índices e implemento regras de negócio em T-SQL. Antes, no Grupo Rasio, desenvolvi em equipe telas e rotinas em C# com Windows Forms e ADO.NET para a programação de cargas e veículos.
+Sou desenvolvedor SQL Server Pleno, com experiência em sistemas corporativos ERP, WMS e TMS.
 
-Nos meus projetos de backend, gosto de investigar como as decisões da aplicação afetam o banco. Na ProdutosAPI, por exemplo, comparei duas formas de percorrer um catálogo para entender o custo de acessar as páginas mais distantes do início.
+Atuo na implementação de regras de negócio, otimização de consultas e índices, investigação de incidentes em produção e desenvolvimento de ferramentas para automação de processos.
+
+Minha experiência anterior com C# e .NET em sistemas logísticos contribuiu para meu interesse pela relação entre aplicações, bancos de dados e arquitetura de software.
+
+Nos meus projetos pessoais, procuro investigar problemas técnicos, comparar alternativas, medir resultados e compreender os impactos das decisões de engenharia.
+
+## Áreas de atuação
+
+- SQL Server, T-SQL e Database Performance.
+- Desenvolvimento backend com C# e .NET.
+- Modelagem de dados e regras de negócio.
+- Automação de processos e produtividade de desenvolvimento.
+- Investigação de incidentes e troubleshooting.
+- Desenvolvimento de software assistido por inteligência artificial.
 
 ## Projetos em destaque
 
 ### [ProdutosAPI](https://github.com/xleofarias/ProdutosAPI)
 
-API de catálogo em ASP.NET Core e EF Core. Implementei cache em Redis com invalidação por versão e processamento de eventos em um Worker com MassTransit e Azure Service Bus. O projeto inclui testes com xUnit e um pipeline de CI/CD com GitHub Actions.
+Laboratório de engenharia backend, arquitetura orientada a eventos, infraestrutura cloud e performance de aplicações.
 
-Em um **benchmark local com 100 mil produtos**, o tempo de resposta no percentil 95 (p95) foi de **136,65 ms** com paginação por offset profundo e **12,12 ms** com paginação por cursor (keyset).
+Principais experiências:
 
-### [SistemaRelatorios](https://github.com/xleofarias/SistemaRelatorios)
+- Cache distribuído com Redis e invalidação por versionamento de chaves.
+- Processamento assíncrono com MassTransit e Azure Service Bus.
+- Migração de infraestrutura para Azure.
+- CI/CD com GitHub Actions e autenticação OIDC.
+- Análise de custos, latência e consistência.
+- Benchmark de estratégias de paginação.
 
-Gerador de relatórios assíncrono. A API recebe o pedido e o encaminha pela fila para um Worker. Assim, o cliente pode consultar o andamento sem manter a requisição aberta até o relatório ficar pronto.
+#### Performance Benchmark
 
-Implementei esse fluxo com ASP.NET Core Minimal API, RabbitMQ e MassTransit, com persistência em PostgreSQL via EF Core. A API e o Worker rodam em contêineres Docker.
+Experimento local com 100 mil produtos, utilizando k6 e cache desativado.
 
-## Formação e interesses
+| Estratégia | Latência p95 |
+|---|---:|
+| Offset profundo | 136,65 ms |
+| Keyset pagination | 12,12 ms |
 
-Sou formado em Análise e Desenvolvimento de Sistemas pela UNISANTA. Estudo sistemas distribuídos e, nas horas livres, também desenvolvo jogos com C# na Unity e Lua no Roblox Studio.
+**Redução de 91,1% na latência p95 entre os endpoints avaliados.**
 
-## GitHub em números
+O experimento considera os contratos reais dos endpoints, incluindo diferenças na contagem de registros, e não apenas a execução isolada das consultas SQL.
 
-<p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=xleofarias&amp;show_icons=true&amp;theme=dracula&amp;include_all_commits=true&amp;locale=pt-br" alt="Estatísticas de xleofarias no GitHub" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=xleofarias&amp;layout=compact&amp;theme=dracula&amp;locale=pt-br" alt="Linguagens mais usadas nos repositórios de xleofarias" />
-</p>
+[Metodologia e resultados completos](https://github.com/xleofarias/ProdutosAPI/blob/master/docs/PERFORMANCE.md)
+
+### [Asynchronous Report Generator](https://github.com/xleofarias/SistemaRelatorios)
+
+Projeto que explora o padrão Asynchronous Request-Reply para processamento de tarefas em segundo plano.
+
+- Recebimento de solicitações via REST API.
+- Retorno HTTP 202 Accepted.
+- Comunicação assíncrona entre API e Worker.
+- Acompanhamento do estado das solicitações.
+- Persistência e execução em contêineres.
+
+**Stack:** ASP.NET Core, RabbitMQ, MassTransit, PostgreSQL e Docker.
+
+## AI-Assisted Software Engineering
+
+Utilizo inteligência artificial como ferramenta de aprendizado, planejamento, desenvolvimento e revisão de software.
+
+Experimento diferentes metodologias de trabalho com ChatGPT e Codex:
+
+- Desenvolvimento manual com IA como mentora técnica.
+- Desenvolvimento assistido por múltiplos agentes.
+- Divisão de responsabilidades e delegação de tarefas.
+- Organização e transferência de contexto.
+- Revisão de código e validação de entregas.
+- Controle de escopo e complexidade.
+
+Busco compreender os benefícios, riscos e limitações dessas abordagens, mantendo a responsabilidade humana pelas decisões técnicas.
+
+## Tecnologias
+
+| Área | Tecnologias |
+|---|---|
+| Database | SQL Server, T-SQL, PostgreSQL |
+| Backend | C#, .NET, ASP.NET Core, EF Core, ADO.NET |
+| Messaging & Cache | RabbitMQ, Azure Service Bus, MassTransit, Redis |
+| Cloud & DevOps | Azure, Docker, GitHub Actions |
+| Automation | Python |
+| Testing | xUnit, Moq, k6 |
+
+## Atualmente estudando e explorando
+
+- Database Lifecycle Management (DLM) — gerenciamento e evolução de bancos de dados.
+- Schema Drift — identificação e investigação de divergências entre ambientes.
+- Database DevOps — versionamento e automação de alterações em bancos de dados.
+- Arquitetura e confiabilidade de sistemas distribuídos.
+- Agentic Development — desenvolvimento de software com agentes de IA.
+- Modelagem de sistemas financeiros através do [LedgerAPI](https://github.com/xleofarias/LedgerAPI), projeto em desenvolvimento.
+
+## Minha abordagem de engenharia
+
+**Understand → Build → Measure → Validate → Document**
+
+Acredito que compreender um problema, investigar alternativas e validar resultados são partes fundamentais do desenvolvimento de software.
+
+## Formação
+
+Análise e Desenvolvimento de Sistemas — UNISANTA, 2025.
+
+Nas horas livres, também desenvolvo jogos e experimento novas tecnologias.
